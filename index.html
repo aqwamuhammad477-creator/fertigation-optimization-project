@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrotech AI: Smart Fertigation & Derivative Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .glass-card { 
+            background: rgba(30, 41, 59, 0.7); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #4ade80, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .custom-range { cursor: pointer; accent-color: #4ade80; }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-10">
+
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <header class="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h1 class="text-4xl font-extrabold tracking-tight underline decoration-green-500">Agro-Calculus <span class="gradient-text">Optimizer</span></h1>
+                <p class="text-slate-400 mt-2 italic text-sm">Optimizing Electrical Conductivity (EC) for Malaysian Cili Kulai Production</p>
+            </div>
+            <div class="flex gap-3">
+                <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl">
+                    <p class="text-[10px] text-slate-500 uppercase font-bold">Location Context</p>
+                    <p class="text-xs text-green-400">Cameron Highlands / Lowland Fertigation</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Control Panel (Sidebar) -->
+            <div class="lg:col-span-4 space-y-6">
+                <div class="glass-card p-6 rounded-3xl shadow-xl">
+                    <h2 class="text-xl font-bold mb-6 flex items-center gap-2 text-white">
+                        <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                        Model Parameters
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-xs font-bold text-slate-400 uppercase">Nutrient Sensitivity (a)</label>
+                                <span id="valADisp" class="text-green-400 font-mono font-bold">8.0</span>
+                            </div>
+                            <input type="range" id="paramA" min="4" max="15" step="0.5" value="8" class="w-full h-2 bg-slate-700 rounded-lg appearance-none custom-range">
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-xs font-bold text-slate-400 uppercase">Peak Potential (b)</label>
+                                <span id="valBDisp" class="text-blue-400 font-mono font-bold">40.0</span>
+                            </div>
+                            <input type="range" id="paramB" min="20" max="60" step="1" value="40" class="w-full h-2 bg-slate-700 rounded-lg appearance-none custom-range">
+                        </div>
+                    </div>
+
+                    <div class="mt-10 p-5 bg-black/40 rounded-2xl border border-white/5 font-mono">
+                        <h3 class="text-[10px] font-bold text-slate-500 mb-3 uppercase tracking-tighter">Current Mathematical Model</h3>
+                        <div class="space-y-2">
+                            <p class="text-sm"><span class="text-green-500">f(x)</span> = -<span id="eqA">8</span>x² + <span id="eqB">40</span>x + 10</p>
+                            <p class="text-sm"><span class="text-blue-500">f'(x)</span> = -<span id="eqA2">16</span>x + <span id="eqB2">40</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Result Display -->
+                <div id="analysisCard" class="glass-card p-6 rounded-3xl border-l-4 border-l-cyan-500 hidden transform transition-all scale-100">
+                    <h3 class="text-cyan-400 font-bold uppercase text-[10px] tracking-widest mb-1">Instantaneous Rate of Change</h3>
+                    <div id="calcOutput" class="text-3xl font-extrabold text-white mb-3"></div>
+                    <p id="logicOutput" class="text-sm text-slate-300 leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Visualization Area (Main Content) -->
+            <div class="lg:col-span-8 space-y-6">
+                <div class="glass-card p-6 rounded-3xl">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Yield Prediction Curve</h3>
+                            <p class="text-xs text-slate-400">Interaction: Click any data point to solve for the derivative at that intensity.</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <div class="h-3 w-3 rounded-full bg-green-500 animate-pulse"></div>
+                            <span class="text-[10px] font-mono text-slate-400">REAL-TIME CALCULATION</span>
+                        </div>
+                    </div>
+                    
+                    <div class="relative h-[450px]">
+                        <canvas id="mainChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Academic References -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="glass-card p-5 rounded-2xl">
+                        <h4 class="text-xs font-bold text-slate-500 uppercase mb-3">Key Agrotech Principles</h4>
+                        <ul class="text-[11px] space-y-2 text-slate-400">
+                            <li><strong class="text-slate-200">EC Management:</strong> Electrical Conductivity (EC) measures nutrient concentration. For Cili Kulai, MARDI recommends 1.5 - 2.5 mS/cm.</li>
+                            <li><strong class="text-slate-200">The Derivative:</strong> $f'(x)$ represents the efficiency of nutrient uptake. If $f'(x) > 0$, the plant is still hungry.</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl">
+                        <h4 class="text-xs font-bold text-slate-500 uppercase mb-3">Academic References</h4>
+                        <div class="text-[10px] space-y-2 text-slate-500 italic">
+                            <p>[1] MARDI (2023). "Manual on Chili Fertigation Technology." Malaysian Agricultural Research and Development Institute.</p>
+                            <p>[2] Department of Agriculture (DOA) Malaysia. "Standard Operating Procedures for Smart Farming IoT Systems."</p>
+                            <p>[3] S.K. Teh et al. (2021). "Optimization of Nutrient Film Technique (NFT) for Tropical Crops." Journal of Tropical Plant Science.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('mainChart').getContext('2d');
+        let chart;
+
+        // Dynamic State
+        let a = 8;
+        let b = 40;
+        const c = 10; // Baseline biomass at zero nutrient (initial seedling weight)
+
+        function generateData() {
+            const labels = [];
+            const data = [];
+            for (let x = 0; x <= 5.1; x += 0.2) {
+                labels.push(x.toFixed(1));
+                // Quadratic Function: f(x) = -ax^2 + bx + c
+                let y = (-a * Math.pow(x, 2) + (b * x) + c);
+                data.push(y < 0 ? 0 : y.toFixed(2));
+            }
+            return { labels, data };
+        }
+
+        function initChart() {
+            const { labels, data } = generateData();
+            
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(74, 222, 128, 0.4)');
+            gradient.addColorStop(1, 'rgba(59, 130, 246, 0)');
+
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Biomass (g)',
+                        data: data,
+                        borderColor: '#4ade80',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#1e293b',
+                        pointBorderColor: '#4ade80',
+                        pointBorderWidth: 2,
+                        pointHoverRadius: 8,
+                        fill: true,
+                        backgroundColor: gradient,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { 
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#94a3b8' },
+                            title: { display: true, text: 'Dry Biomass Accumulation (g)', color: '#64748b' }
+                        },
+                        x: { 
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#94a3b8' },
+                            title: { display: true, text: 'Nutrient Concentration EC (mS/cm)', color: '#64748b' }
+                        }
+                    },
+                    onClick: (e, activeEls) => {
+                        if (activeEls.length > 0) {
+                            const index = activeEls[0].index;
+                            const x = parseFloat(chart.data.labels[index]);
+                            calculateDerivative(x);
+                        }
+                    }
+                }
+            });
+        }
+
+        function calculateDerivative(x) {
+            // Power Rule: f'(x) = -2ax + b
+            const slope = (-2 * a * x + b).toFixed(2);
+            
+            const analysisCard = document.getElementById('analysisCard');
+            const calcOutput = document.getElementById('calcOutput');
+            const logicOutput = document.getElementById('logicOutput');
+
+            analysisCard.classList.remove('hidden');
+            calcOutput.innerHTML = `<span class="text-slate-500 text-lg">f'(${x}) =</span> ${slope} <span class="text-sm font-normal text-slate-400">g/(mS/cm)</span>`;
+
+            let explanation = "";
+            if (slope > 8) {
+                explanation = "🚀 <strong>High Growth Potential:</strong> The plant is starving for more nutrients. Every unit of EC added provides a massive boost in biomass.";
+            } else if (slope > 0.5) {
+                explanation = "📈 <strong>Diminishing Returns:</strong> Growth is still positive, but the plant is reaching its saturation point. Add nutrients cautiously.";
+            } else if (Math.abs(slope) <= 0.5) {
+                explanation = "🎯 <strong>BIOLOGICAL OPTIMUM:</strong> The derivative is zero. You have found the <em>Stationary Point</em>. This is the maximum yield possible for this crop.";
+            } else {
+                explanation = "⚠️ <strong>Nutrient Toxicity:</strong> The derivative is negative! Excess salt is causing <em>Osmotic Stress</em>, dehydrating the roots and killing the plant.";
+            }
+            logicOutput.innerHTML = explanation;
+        }
+
+        // Live Listeners
+        function updateAll() {
+            a = parseFloat(document.getElementById('paramA').value);
+            b = parseFloat(document.getElementById('paramB').value);
+            
+            // Update UI Labels
+            document.getElementById('valADisp').innerText = a.toFixed(1);
+            document.getElementById('valBDisp').innerText = b.toFixed(1);
+            document.getElementById('eqA').innerText = a;
+            document.getElementById('eqB').innerText = b;
+            document.getElementById('eqA2').innerText = (a * 2);
+            document.getElementById('eqB2').innerText = b;
+
+            // Update Chart
+            const { data } = generateData();
+            chart.data.datasets[0].data = data;
+            chart.update('none'); // Update without full re-animation for smoothness
+        }
+
+        document.getElementById('paramA').addEventListener('input', updateAll);
+        document.getElementById('paramB').addEventListener('input', updateAll);
+
+        initChart();
+    </script>
+</body>
+</html>
